@@ -88,8 +88,8 @@ export default function LandingPage() {
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div className="space-y-4">
                 <p className="text-white leading-relaxed">
-                  ¡Hola! Soy <strong>Ashley Harper</strong>, y soy{" "}
-                  <strong>Planificadora Financiera Certificada (CFP®)</strong>. Mi pasión por las finanzas surgió de
+                  ¡Hola! Soy <strong>Santiago Pérez</strong>, y soy{" "}
+                  <strong>Planificador Financiero Certificado (CFP®)</strong>. Mi pasión por las finanzas surgió de
                   algo muy personal: ver de primera mano el impacto que una buena planificación financiera tuvo en mi
                   propia familia. Fue entonces cuando me di cuenta de cuánto esta seguridad y libertad puede transformar
                   vidas, y eso me impulsó a dedicar mi carrera a ayudar a otras personas a sentir lo mismo.
@@ -120,13 +120,13 @@ export default function LandingPage() {
                 <div className="bg-white rounded-2xl p-8 shadow-lg border border-orange-100">
                   <div className="w-32 h-32 bg-orange-100 rounded-full mx-auto mb-6 flex items-center justify-center overflow-hidden">
                     <img
-                      src="/ashley-harper.jpg"
-                      alt="Ashley Harper - Planificadora Financiera Certificada"
+                      src="/santiago-perez.png"
+                      alt="Santiago Pérez - Planificador Financiero Certificado"
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Ashley Harper</h3>
-                  <p className="text-orange-600 font-semibold mb-4">Planificadora Financiera Certificada (CFP®)</p>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">Santiago Pérez</h3>
+                  <p className="text-orange-600 font-semibold mb-4">Planificador Financiero Certificado (CFP®)</p>
                   <div className="space-y-2 text-sm text-gray-600">
                     <div className="flex items-center justify-center gap-2">
                       <Shield className="w-4 h-4 text-orange-600" />

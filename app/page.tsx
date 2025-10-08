@@ -163,7 +163,7 @@ export default function LandingPage() {
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-                ...por eso desarrollé el <span className="text-orange-600">Bitcoin Blueprint</span>
+                ...por eso desarrollé el <span className="text-orange-600">Mapa del Bitcoin</span>
               </h2>
               <p className="text-xl text-gray-600">
                 Una guía digital creada específicamente para quienes nunca han invertido en criptomonedas y quieren
@@ -232,7 +232,7 @@ export default function LandingPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-12">
-              Con el <span className="text-orange-600">Bitcoin Blueprint</span>, vas a entender:
+              Con el <span className="text-orange-600">Mapa del Bitcoin</span>, vas a entender:
             </h2>
 
             <div className="grid md:grid-cols-2 gap-8 mb-12">
@@ -361,8 +361,8 @@ export default function LandingPage() {
 
             <div className="bg-white text-gray-900 rounded-2xl p-8 mb-8 max-w-2xl mx-auto">
               <div className="text-center mb-6">
-                <div className="text-sm text-gray-500 line-through mb-2">De $195.000 COP por</div>
-                <div className="text-6xl font-bold text-orange-600 mb-2">$56.000 COP</div>
+                <div className="text-sm text-gray-500 line-through mb-2">De $128.800 COP por</div>
+                <div className="text-6xl font-bold text-orange-600 mb-2">$36.800 COP</div>
                 <div className="text-lg text-gray-600">Pago único • Sin cuotas mensuales</div>
               </div>
 
@@ -392,12 +392,12 @@ export default function LandingPage() {
               </div>
 
               <a
-                href="https://pay.kiwify.com.br/tx5lvzp"
+                href="https://pay.hotmart.com/P101928600S?off=v8y7l2o9&checkoutMode=10"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full text-center bg-orange-600 hover:bg-orange-700 text-white py-4 text-xl font-bold rounded-lg shadow-xl mb-4"
               >
-                👉 ¡Quiero Empezar a Invertir en Bitcoin por $56.000 COP!
+                👉 ¡Quiero Empezar a Invertir en Bitcoin por $36.800 COP!
               </a>
 
               <div className="text-sm text-gray-500">🔒 Pago 100% seguro • Garantía de 90 días • Acceso inmediato</div>
@@ -419,7 +419,7 @@ export default function LandingPage() {
       <section className="bg-gray-50 py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-12">¿Por qué confiar en el Bitcoin Blueprint?</h2>
+            <h2 className="text-3xl font-bold text-center mb-12">¿Por qué confiar en el Mapa del Bitcoin?</h2>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               <Card className="text-center">
@@ -500,7 +500,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-8">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-gray-400">© 2022 Bitcoin Blueprint. Todos los derechos reservados.</p>
+          <p className="text-gray-400">© 2025 Mapa del Bitcoin. Todos los derechos reservados.</p>
           <p className="text-sm text-gray-500 mt-2">
             Este curso es educativo. Las inversiones implican riesgos. El rendimiento pasado no garantiza resultados
             futuros.

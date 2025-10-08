@@ -1,13 +1,21 @@
 "use client"
 
 import type React from "react"
-
 import { useState, useEffect, useRef } from "react"
+
+// 1. IMPORTACIONES NECESARIAS para react-datepicker
+import DatePicker, { registerLocale } from "react-datepicker"
+import { es } from "date-fns/locale"
+import "react-datepicker/dist/react-datepicker.css"
+
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Loader2, TrendingUp, TrendingDown, Calculator, AlertCircle, Info } from "lucide-react"
-import { calculateBitcoinInvestment } from "@/app/actions/bitcoin" // The action call remains the same
-import { format, parseISO } from "date-fns"
+import { calculateBitcoinInvestment } from "@/app/actions/bitcoin"
+import { format } from "date-fns"
+
+// 2. REGISTRAR EL IDIOMA ESPAÑOL
+registerLocale("es", es)
 
 interface CalculatorResult {
   initialValue: number
@@ -29,7 +37,8 @@ interface PriceData {
 
 export function BitcoinCalculator() {
   const [amount, setAmount] = useState<string>("")
-  const [investmentDate, setInvestmentDate] = useState<string>("")
+  // 3. CAMBIAR EL ESTADO de la fecha para que almacene un objeto Date
+  const [investmentDate, setInvestmentDate] = useState<Date | null>(null)
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<CalculatorResult | null>(null)
   const [error, setError] = useState<string>("")
@@ -52,19 +61,19 @@ export function BitcoinCalculator() {
   }
 
   const formatDate = (date: Date) => {
-    return format(date, "MM/dd/yyyy")
+    // Usar el local en español para mostrar el formato de fecha largo
+    return format(date, "d 'de' MMMM 'de' yyyy", { locale: es })
   }
 
-  const validateInputs = (investmentAmount: number, dateString: string): string | null => {
+  const validateInputs = (investmentAmount: number, date: Date | null): string | null => {
     if (!investmentAmount || investmentAmount <= 0) {
       return "Por favor ingresá un monto válido para invertir (mayor a $0 COP)."
     }
 
-    if (!dateString) {
+    if (!date) {
       return "Por favor seleccioná una fecha de inversión."
     }
 
-    const date = parseISO(dateString)
     const currentDate = new Date()
     const minDate = new Date("2010-07-17")
 
@@ -96,9 +105,16 @@ export function BitcoinCalculator() {
         throw new Error(validationError)
       }
 
+      // Asegurarse de que la fecha existe antes de formatearla
+      if (!investmentDate) {
+        throw new Error("La fecha de inversión no fue seleccionada.")
+      }
+      // 4. Formatear la fecha a 'yyyy-MM-dd' para la llamada a la API
+      const formattedDateForAPI = format(investmentDate, "yyyy-MM-dd")
+
       const { result: calculationResult, error: serverError } = await calculateBitcoinInvestment(
         investmentAmountUSD,
-        investmentDate,
+        formattedDateForAPI,
       )
 
       if (serverError) {
@@ -222,8 +238,8 @@ export function BitcoinCalculator() {
     setAmount(e.target.value.replace(/[^0-9,.]/g, "").replace(",", "."))
   }
 
-  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInvestmentDate(e.target.value)
+  const handleDateChange = (date: Date | null) => {
+    setInvestmentDate(date)
   }
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -231,9 +247,6 @@ export function BitcoinCalculator() {
       calculateInvestment()
     }
   }
-
-  const today = format(new Date(), "yyyy-MM-dd")
-  const minHistoricalDate = "2010-07-17"
 
   return (
     <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-8">
@@ -251,17 +264,20 @@ export function BitcoinCalculator() {
                 <label htmlFor="investmentDate" className="block text-sm font-medium text-gray-700 mb-2">
                   Ingresá el mes/año — en promedio — cuando escuchaste por primera vez sobre él*
                 </label>
-                <input
+                {/* 5. REEMPLAZAR EL INPUT NATIVO CON EL COMPONENTE DatePicker */}
+                <DatePicker
                   id="investmentDate"
-                  type="month"
-                  value={investmentDate}
+                  selected={investmentDate}
                   onChange={handleDateChange}
-                  onKeyPress={handleKeyPress}
-                  min="2010-07"
-                  max={format(new Date(), "yyyy-MM")}
+                  dateFormat="MMMM 'de' yyyy"
+                  showMonthYearPicker
+                  locale="es"
+                  minDate={new Date("2010-07-17")}
+                  maxDate={new Date()}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
                   disabled={loading}
                   required
+                  placeholderText="Seleccioná mes y año"
                 />
               </div>
 
@@ -285,7 +301,7 @@ export function BitcoinCalculator() {
 
               <Button
                 onClick={calculateInvestment}
-                disabled={loading || !amount.trim() || !investmentDate.trim()}
+                disabled={loading || !amount.trim() || !investmentDate}
                 className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white py-2 px-4 rounded-md font-medium transition-colors"
               >
                 {loading ? (
@@ -326,7 +342,8 @@ export function BitcoinCalculator() {
               </div>
             )}
 
-            {result && (
+            {/* 6. AÑADIR CONDICIÓN para asegurarse que investmentDate no es nulo al mostrar resultados */}
+            {result && investmentDate && (
               <div className="space-y-4">
                 <h4 className="font-bold text-lg text-gray-800 mb-4">Resultados de la Simulación</h4>
 
@@ -380,7 +397,7 @@ export function BitcoinCalculator() {
                     <strong>Período:</strong> {result.periodInDays} días
                   </p>
                   <p>
-                    <strong>Fecha inicial:</strong> {formatDate(parseISO(investmentDate))}
+                    <strong>Fecha inicial:</strong> {formatDate(investmentDate)}
                   </p>
                   <p>
                     <strong>Fecha actual:</strong> {formatDate(new Date())}

@@ -11,7 +11,7 @@ export default function LandingPage() {
 
   useEffect(() => {
     const today = new Date()
-    const formattedDate = today.toLocaleDateString("en-US", {
+    const formattedDate = today.toLocaleDateString("es-CO", {
       month: "2-digit",
       day: "2-digit",
       year: "2-digit",
@@ -23,7 +23,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       {/* Alert Bar */}
       <div className="bg-red-600 text-white py-2 px-4 text-center text-sm font-medium">
-        🎁 This gift is limited — pay attention so you don't miss out!
+        🎁 Este regalo es limitado — ¡presta atención para que no se te pase!
       </div>
 
       {/* Hero Section */}
@@ -31,45 +31,47 @@ export default function LandingPage() {
         <div className="max-w-5xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-medium mb-6">
             <AlertTriangle className="w-4 h-4" />
-            Warning: Ordinary People Are Changing Their Lives While You Stand Still!
+            Advertencia: ¡Gente común está cambiando su vida mientras vos te quedás quieto!
           </div>
 
           <h1 className="text-3xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-            🚨 Tired of Watching Bitcoin Rise and Just Wishing? 🚀
+            🚨 ¿Cansado de Ver Subir el Bitcoin y Solo Desear? 🚀
           </h1>
 
           <p className="text-xl lg:text-2xl text-orange-600 font-bold mb-6">
-            Don't let fear or lack of knowledge stop you! With this{" "}
-            <span className="text-3xl bg-yellow-200 px-2 py-1 rounded">BB</span> you'll learn everything to invest in
-            Bitcoin safely!
+            ¡No dejes que el miedo o la falta de conocimiento te detenga! Con este{" "}
+            <span className="text-3xl bg-yellow-200 px-2 py-1 rounded">Mapa del Bitcoin</span> aprenderás todo para invertir en
+            Bitcoin de forma segura!
           </p>
 
           <div className="bg-gray-50 rounded-lg p-6 mb-8 max-w-4xl mx-auto">
             <p className="text-lg text-gray-700 mb-4">
-              You've heard that Bitcoin is changing lives and making ordinary people rich, but you feel lost,
-              afraid of falling for scams, or simply don't know where to start?
+              Has escuchado que Bitcoin está cambiando vidas y haciendo ricos a personas comunes, pero te sentís
+              perdido, con miedo de caer en estafas, o simplemente no sabés por dónde empezar?
             </p>
             <p className="text-base text-gray-600 mb-4">
-              This <strong>BB</strong> will be your teacher (step by step) to enter the Bitcoin world safely,
-              even if you're 100% beginner and have never invested a penny in your life.
+              Este <strong>Mapa del Bitcoin</strong> será tu maestro (paso a paso) para entrar al mundo del Bitcoin de forma segura,
+              aunque seas 100% principiante y nunca hayas invertido un peso en tu vida.
             </p>
             <p className="text-base text-gray-600">
-              Cryptocurrencies are already the <strong>4th most popular investment</strong> in the <strong>WORLD</strong>, and Bitcoin has appreciated
-              <strong> more than 1000% in just a few years</strong> – but most beginners lose money because they don't know
-              the basics.
+              Las criptomonedas ya son la <strong>4ta inversión más popular</strong> en el <strong>MUNDO</strong>, y
+              Bitcoin se ha valorizado
+              <strong> más del 1000% en solo unos años</strong> – pero la mayoría de principiantes pierde plata porque
+              no conoce lo básico.
             </p>
           </div>
 
           <div className="bg-green-50 border-2 border-green-200 rounded-lg p-6">
             <h3 className="text-xl font-bold text-green-800 mb-3">
-              💡 Imagine having the confidence to invest in Bitcoin...
+              💡 Imaginate tener la confianza de invertir en Bitcoin...
             </h3>
             <p className="text-green-700 text-lg mb-3">
-              …watch your money grow much faster than in a regular bank account, which barely keeps up with inflation.
+              …ver tu plata crecer mucho más rápido que en una cuenta bancaria normal, que apenas le gana a la
+              inflación.
             </p>
             <p className="text-green-700">
-              <strong>You don't need thousands of dollars!</strong> Start with just $50 or less – yes, you can
-              buy fractions of Bitcoin and enter the game without being rich — the intention is for you to become one.
+              <strong>¡No necesitás millones de pesos!</strong> Empezá con solo $200.000 COP o menos – sí, podés comprar
+              fracciones de Bitcoin y entrar al juego sin ser rico — la intención es que te vuelvas uno.
             </p>
           </div>
         </div>
@@ -80,37 +82,37 @@ export default function LandingPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-12 text-white">
-              <i>"And why is it a smart decision to listen to me?"</i>
+              <i>"¿Y por qué es una decisión inteligente escucharme?"</i>
             </h2>
 
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div className="space-y-4">
                 <p className="text-white leading-relaxed">
-                  Hi! I'm <strong>Ashley Harper</strong>, and I'm a <strong>Certified Financial Planner (CFP®)</strong>
-                  . My passion for finance arose from something very personal: seeing firsthand the impact that good financial
-                  planning had on my own family. That's when I realized how much this security and freedom can
-                  transform lives, and that drove me to dedicate my career to helping other people feel the
-                  same.
+                  ¡Hola! Soy <strong>Ashley Harper</strong>, y soy{" "}
+                  <strong>Planificadora Financiera Certificada (CFP®)</strong>. Mi pasión por las finanzas surgió de
+                  algo muy personal: ver de primera mano el impacto que una buena planificación financiera tuvo en mi
+                  propia familia. Fue entonces cuando me di cuenta de cuánto esta seguridad y libertad puede transformar
+                  vidas, y eso me impulsó a dedicar mi carrera a ayudar a otras personas a sentir lo mismo.
                 </p>
 
                 <p className="text-white leading-relaxed">
-                  At 41 years old, I've seen a lot in the market and in the world. My CFP® training gave me a solid foundation
-                  in strategic planning, investment management and market analysis – and always, always, with focus
-                  on ethics and what's best for you. This experience allows me to navigate comfortably both
-                  in more traditional investments and in this fascinating universe of cryptocurrencies, especially
-                  Bitcoin.
+                  A mis 41 años, he visto mucho en el mercado y en el mundo. Mi formación CFP® me dio una base sólida en
+                  planificación estratégica, gestión de inversiones y análisis de mercado – y siempre, siempre, con
+                  enfoque en la ética y en lo que es mejor para vos. Esta experiencia me permite navegar cómodamente
+                  tanto en inversiones más tradicionales como en este fascinante universo de las criptomonedas,
+                  especialmente Bitcoin.
                 </p>
 
                 <p className="text-white leading-relaxed">
-                  Throughout my professional journey, the growing importance and potential of
-                  Bitcoin became clear to me. My goal is to bring clarity and quality guidance for those who want to understand and, who
-                  knows, take the first steps in this new scenario.
+                  A lo largo de mi trayectoria profesional, se me hizo clara la creciente importancia y el potencial de
+                  Bitcoin. Mi objetivo es traer claridad y orientación de calidad para quienes quieren entender y, quién
+                  sabe, dar los primeros pasos en este nuevo escenario.
                 </p>
 
                 <p className="text-white leading-relaxed">
-                  I truly believe that knowledge is the key to freedom. That's why I'm here to
-                  take you by the hand, from your first Bitcoin investment, through important decisions, to
-                  explaining security in this crypto world. <strong>Let's go together?!</strong>
+                  Creo de verdad que el conocimiento es la clave para la libertad. Por eso estoy acá para llevarte de la
+                  mano, desde tu primera inversión en Bitcoin, pasando por decisiones importantes, hasta explicarte la
+                  seguridad en este mundo cripto. <strong>¡Vamos juntos?!</strong>
                 </p>
               </div>
 
@@ -119,24 +121,24 @@ export default function LandingPage() {
                   <div className="w-32 h-32 bg-orange-100 rounded-full mx-auto mb-6 flex items-center justify-center overflow-hidden">
                     <img
                       src="/ashley-harper.jpg"
-                      alt="Ashley Harper - Certified Financial Planner"
+                      alt="Ashley Harper - Planificadora Financiera Certificada"
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">Ashley Harper</h3>
-                  <p className="text-orange-600 font-semibold mb-4">Certified Financial Planner (CFP®)</p>
+                  <p className="text-orange-600 font-semibold mb-4">Planificadora Financiera Certificada (CFP®)</p>
                   <div className="space-y-2 text-sm text-gray-600">
                     <div className="flex items-center justify-center gap-2">
                       <Shield className="w-4 h-4 text-orange-600" />
-                      <span>11 years of experience</span>
+                      <span>11 años de experiencia</span>
                     </div>
                     <div className="flex items-center justify-center gap-2">
                       <TrendingUp className="w-4 h-4 text-orange-600" />
-                      <span>Bitcoin specialist</span>
+                      <span>Especialista en Bitcoin</span>
                     </div>
                     <div className="flex items-center justify-center gap-2">
                       <Users className="w-4 h-4 text-orange-600" />
-                      <span>+1,311 students guided</span>
+                      <span>+1.311 estudiantes guiados</span>
                     </div>
                   </div>
                 </div>
@@ -161,11 +163,11 @@ export default function LandingPage() {
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-                ...for this reason I developed the <span className="text-orange-600">Bitcoin Blueprint</span>
+                ...por eso desarrollé el <span className="text-orange-600">Bitcoin Blueprint</span>
               </h2>
               <p className="text-xl text-gray-600">
-                A digital guidance created specifically for those who have never invested in cryptocurrencies and want to
-                start from absolute zero.
+                Una guía digital creada específicamente para quienes nunca han invertido en criptomonedas y quieren
+                empezar desde cero absoluto.
               </p>
             </div>
 
@@ -175,11 +177,11 @@ export default function LandingPage() {
                   <div className="w-16 h-16 bg-orange-600 text-white rounded-full flex items-center justify-center mx-auto mb-6">
                     <span className="text-2xl font-bold">1</span>
                   </div>
-                  <h3 className="text-xl font-bold text-center mb-4">The Basics Simplified</h3>
+                  <h3 className="text-xl font-bold text-center mb-4">Lo Básico Simplificado</h3>
                   <p className="text-gray-600 text-center">
-                    The <strong>ONLY</strong> explanation you need about Bitcoin: what it really is, the{" "}
-                    <strong>surprising</strong> factor that makes it appreciate and the <strong>revelation</strong> of how it
-                    compares to regular money – all <strong>without technical jargon</strong>.
+                    La <strong>ÚNICA</strong> explicación que necesitás sobre Bitcoin: qué es realmente, el{" "}
+                    <strong>sorprendente</strong> factor que lo hace valorizarse y la <strong>revelación</strong> de
+                    cómo se compara con la plata normal – todo <strong>sin jerga técnica</strong>.
                   </p>
                 </CardContent>
               </Card>
@@ -189,11 +191,11 @@ export default function LandingPage() {
                   <div className="w-16 h-16 bg-orange-600 text-white rounded-full flex items-center justify-center mx-auto mb-6">
                     <span className="text-2xl font-bold">2</span>
                   </div>
-                  <h3 className="text-xl font-bold text-center mb-4">Hands-On Practice</h3>
+                  <h3 className="text-xl font-bold text-center mb-4">Práctica Directa</h3>
                   <p className="text-gray-600 text-center">
-                    See the <strong>PRACTICAL STEP-BY-STEP</strong> to have your first account on a top exchange,
-                    transfer money safely and hassle-free to buy Bitcoin...{" "}
-                    <strong>starting with just $50 or less</strong>!
+                    Mirá el <strong>PASO A PASO PRÁCTICO</strong> para tener tu primera cuenta en un exchange de
+                    primera, transferir plata de forma segura y sin complicaciones para comprar Bitcoin...{" "}
+                    <strong>¡empezando con solo $200.000 COP o menos</strong>!
                   </p>
                 </CardContent>
               </Card>
@@ -203,11 +205,11 @@ export default function LandingPage() {
                   <div className="w-16 h-16 bg-orange-600 text-white rounded-full flex items-center justify-center mx-auto mb-6">
                     <span className="text-2xl font-bold">3</span>
                   </div>
-                  <h3 className="text-xl font-bold text-center mb-4">Protect Your Money</h3>
+                  <h3 className="text-xl font-bold text-center mb-4">Protegé Tu Plata</h3>
                   <p className="text-gray-600 text-center">
-                    The <strong>Crypto Security Formula</strong>: how to ensure your coins are safe,
-                    decode market signals to sell or hold, and the shortcut to{" "}
-                    <strong>avoid fraud</strong> that harms beginners.
+                    La <strong>Fórmula de Seguridad Cripto</strong>: cómo asegurar que tus monedas estén seguras,
+                    decodificar señales del mercado para vender o mantener, y el atajo para{" "}
+                    <strong>evitar fraudes</strong> que perjudican a principiantes.
                   </p>
                 </CardContent>
               </Card>
@@ -221,7 +223,7 @@ export default function LandingPage() {
           href="#pricing"
           className="text-center bg-orange-600 text-white hover:bg-orange-700 px-12 py-4 text-xl font-bold rounded-lg shadow-xl mb-6"
         >
-          👉 Don't lose more money! Learn to invest in Bitcoin now!
+          👉 ¡No pierdas más plata! Aprendé a invertir en Bitcoin ahora!
         </a>
       </div>
 
@@ -230,7 +232,7 @@ export default function LandingPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-12">
-              With the <span className="text-orange-600">Bitcoin Blueprint</span>, you'll understand:
+              Con el <span className="text-orange-600">Bitcoin Blueprint</span>, vas a entender:
             </h2>
 
             <div className="grid md:grid-cols-2 gap-8 mb-12">
@@ -240,57 +242,58 @@ export default function LandingPage() {
                     <li className="flex items-start gap-3 text-green-700">
                       <CheckCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
                       <span>
-                        The SIMPLIFIED path to acquire your first Bitcoin in less than 10 minutes, even if
-                        you've never invested before.
+                        El camino SIMPLIFICADO para adquirir tu primer Bitcoin en menos de 10 minutos, aunque nunca
+                        hayas invertido antes.
                       </span>
                     </li>
                     <li className="flex items-start gap-3 text-green-700">
                       <CheckCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
                       <span>
-                        Discover the SECRET behind the digital currency that's changing the world – and why it's simpler
-                        than it seems (Explained at minute 1:13 of lesson 2)
+                        Descubrí el SECRETO detrás de la moneda digital que está cambiando el mundo – y por qué es más
+                        simple de lo que parece (Explicado en el minuto 1:13 de la lección 2)
                       </span>
                     </li>
                     <li className="flex items-start gap-3 text-green-700">
                       <CheckCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
                       <span>
-                        The hidden "trigger" that makes Bitcoin's price skyrocket… and how you can identify it BEFORE it's
-                        too late — taught step by step by the owner of a Chinese exchange you've certainly heard of.
+                        El "gatillo" oculto que hace que el precio del Bitcoin se dispare… y cómo podés identificarlo
+                        ANTES de que sea demasiado tarde — enseñado paso a paso por el dueño de un exchange chino del
+                        que seguro has oído hablar.
                       </span>
                     </li>
                     <li className="flex items-start gap-3 text-green-700">
                       <CheckCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
                       <span>
-                        NEVER open your exchange account without knowing THIS first – a simple detail that can save
-                        your time and headaches.
+                        NUNCA abras tu cuenta de exchange sin saber ESTO primero – un detalle simple que puede ahorrarte
+                        tiempo y dolores de cabeza.
                       </span>
                     </li>
                     <li className="flex items-start gap-3 text-green-700">
                       <CheckCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
                       <span>
-                        Avoid the CRITICAL ERROR that 7 out of 10 people make when transferring money to crypto exchanges
-                        — with this SIMPLE checklist your money will arrive 100% safely at the exchange.
+                        Evitá el ERROR CRÍTICO que 7 de cada 10 personas cometen al transferir plata a exchanges de
+                        cripto — con esta checklist SIMPLE tu plata llegará 100% segura al exchange.
                       </span>
                     </li>
                     <li className="flex items-start gap-3 text-green-700">
                       <CheckCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
                       <span>
-                        The SECRET Indicator that big investors use to know the exact time to sell or
-                        hold their Bitcoin.
+                        El Indicador SECRETO que los grandes inversores usan para saber el momento exacto de vender o
+                        mantener su Bitcoin.
                       </span>
                     </li>
                     <li className="flex items-start gap-3 text-green-700">
                       <span>
-                        <strong>AND MORE...</strong>
+                        <strong>Y MÁS...</strong>
                       </span>
                     </li>
                     <li className="flex items-start gap-3 text-green-700">
                       <span>
                         🎁{" "}
                         <strong>
-                          I left a SURPRISE GIFT inside the app for those who secure it by {currentDate} —
-                          those who are using it told me it's unfair for me to give this as a bonus... that this gift alone was worth
-                          the price!
+                          Dejé un REGALO SORPRESA dentro de la app para quienes la aseguren antes del {currentDate} —
+                          los que la están usando me dijeron que es injusto que yo regale esto como bonus... ¡que este
+                          regalo solo ya valía el precio!
                         </strong>
                       </span>
                     </li>
@@ -307,13 +310,13 @@ export default function LandingPage() {
                           <Star key={star} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
                         ))}
                       </div>
-                      <Badge variant="secondary">Real Testimonial</Badge>
+                      <Badge variant="secondary">Testimonio Real</Badge>
                     </div>
                     <p className="text-gray-700 italic mb-3">
-                      "I had a lot of insecurity about investing in Bitcoin, I thought it was just for nerds. The
-                      guide showed me how simple and safe it is. I bought my first $35 of bitcoin yesterday!"
+                      "Tenía mucha inseguridad sobre invertir en Bitcoin, pensaba que era solo para nerds. La guía me
+                      mostró lo simple y seguro que es. ¡Compré mis primeros $140.000 COP de bitcoin ayer!"
                     </p>
-                    <p className="text-sm font-semibold">– John, 34 years old, freelancer</p>
+                    <p className="text-sm font-semibold">– Juan, 34 años, freelancer</p>
                   </CardContent>
                 </Card>
 
@@ -325,24 +328,23 @@ export default function LandingPage() {
                           <Star key={star} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
                         ))}
                       </div>
-                      <Badge variant="secondary">Real Testimonial</Badge>
+                      <Badge variant="secondary">Testimonio Real</Badge>
                     </div>
                     <p className="text-gray-700 italic mb-3">
-                      "I didn't understand anything, but the step-by-step guidance is so clear that I managed to buy
-                      Bitcoin in the first week. I have no words to thank you, Ashley. I invested little but it already
-                      appreciated!"
+                      "No entendía nada, pero la guía paso a paso es tan clara que logré comprar Bitcoin en la primera
+                      semana. No tengo palabras para agradecerte, Ashley. ¡Invertí poco pero ya se valorizó!"
                     </p>
-                    <p className="text-sm font-semibold">– Mariana, 29 years old, teacher</p>
+                    <p className="text-sm font-semibold">– Mariana, 29 años, profesora</p>
                   </CardContent>
                 </Card>
 
                 <div className="bg-orange-50 border-2 border-orange-200 rounded-lg p-6">
-                  <h3 className="font-bold text-orange-800 mb-3">Why now?</h3>
+                  <h3 className="font-bold text-orange-800 mb-3">¿Por qué ahora?</h3>
                   <p className="text-orange-700">
-                    Bitcoin hasn't just appreciated thousands of percent, but global experts are unanimous: the
-                    explosive potential is still ahead! Think about it: millions are already migrating to cryptos,
-                    even surpassing established markets. This isn't just any chance; it's the opportunity of
-                    the decade that you can't miss simply because you don't know how to act!
+                    Bitcoin no solo se ha valorizado miles de por ciento, sino que los expertos globales son unánimes:
+                    ¡el potencial explosivo todavía está por delante! Pensalo: millones ya están migrando a las criptos,
+                    incluso superando mercados establecidos. Esta no es cualquier oportunidad; ¡es la oportunidad de la
+                    década que no podés perder simplemente porque no sabés cómo actuar!
                   </p>
                 </div>
               </div>
@@ -355,36 +357,36 @@ export default function LandingPage() {
       <section id="pricing" className="bg-slate-900 text-white py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-8">Secure Your Access Now and Receive Immediately!</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-8">¡Asegurá Tu Acceso Ahora y Recibí Inmediatamente!</h2>
 
             <div className="bg-white text-gray-900 rounded-2xl p-8 mb-8 max-w-2xl mx-auto">
               <div className="text-center mb-6">
-                <div className="text-sm text-gray-500 line-through mb-2">From $49 for</div>
-                <div className="text-6xl font-bold text-orange-600 mb-2">$14</div>
-                <div className="text-lg text-gray-600">One-time payment • No monthly fees</div>
+                <div className="text-sm text-gray-500 line-through mb-2">De $195.000 COP por</div>
+                <div className="text-6xl font-bold text-orange-600 mb-2">$56.000 COP</div>
+                <div className="text-lg text-gray-600">Pago único • Sin cuotas mensuales</div>
               </div>
 
               <div className="space-y-3 mb-6">
                 <div className="flex items-center gap-3">
                   <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span>3 complete video modules</span>
+                  <span>3 módulos completos en video</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span>Immediate and lifetime access</span>
+                  <span>Acceso inmediato y de por vida</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span>Support via email, telegram and whatsapp</span>
+                  <span>Soporte vía email, telegram y whatsapp</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span>90-day guarantee</span>
+                  <span>Garantía de 90 días</span>
                 </div>
                 <div className="flex items-center gap-3 bg-yellow-100 p-3 rounded-lg">
                   <Gift className="w-5 h-5 text-yellow-600" />
                   <span className="font-semibold text-yellow-800">
-                    BONUS: Surprise gift in the app and 90-day conditional guarantee
+                    BONUS: Regalo sorpresa en la app y garantía condicional de 90 días
                   </span>
                 </div>
               </div>
@@ -395,20 +397,18 @@ export default function LandingPage() {
                 rel="noopener noreferrer"
                 className="block w-full text-center bg-orange-600 hover:bg-orange-700 text-white py-4 text-xl font-bold rounded-lg shadow-xl mb-4"
               >
-                👉 I Want to Start Investing in Bitcoin for $14!
+                👉 ¡Quiero Empezar a Invertir en Bitcoin por $56.000 COP!
               </a>
 
-              <div className="text-sm text-gray-500">
-                🔒 100% secure payment • 90-day guarantee • Immediate access
-              </div>
+              <div className="text-sm text-gray-500">🔒 Pago 100% seguro • Garantía de 90 días • Acceso inmediato</div>
             </div>
 
             <div className="bg-red-600 text-white rounded-lg p-6 mb-8">
-              <h3 className="text-xl font-bold mb-2">⏳ Don't waste more time!</h3>
+              <h3 className="text-xl font-bold mb-2">⏳ ¡No pierdas más tiempo!</h3>
               <p>
-                Bitcoin doesn't wait, and each passing day is one less chance to enter at the right moment. This promotional offer
-                is for a limited time - don't fall for promises of easy money or expensive signal groups. The
-                real secret is knowledge!
+                Bitcoin no espera, y cada día que pasa es una oportunidad menos de entrar en el momento correcto. Esta
+                oferta promocional es por tiempo limitado - no caigas en promesas de plata fácil o grupos de señales
+                caros. ¡El verdadero secreto es el conocimiento!
               </p>
             </div>
           </div>
@@ -419,38 +419,38 @@ export default function LandingPage() {
       <section className="bg-gray-50 py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-12">Why trust the Bitcoin Blueprint?</h2>
+            <h2 className="text-3xl font-bold text-center mb-12">¿Por qué confiar en el Bitcoin Blueprint?</h2>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               <Card className="text-center">
                 <CardContent className="p-6">
                   <Users className="w-12 h-12 text-orange-600 mx-auto mb-4" />
-                  <h3 className="font-bold mb-2">+1,311 Students</h3>
-                  <p className="text-sm text-gray-600">Already transformed fear into confidence</p>
+                  <h3 className="font-bold mb-2">+1.311 Estudiantes</h3>
+                  <p className="text-sm text-gray-600">Ya transformaron el miedo en confianza</p>
                 </CardContent>
               </Card>
 
               <Card className="text-center">
                 <CardContent className="p-6">
                   <Shield className="w-12 h-12 text-orange-600 mx-auto mb-4" />
-                  <h3 className="font-bold mb-2">Experts</h3>
-                  <p className="text-sm text-gray-600">Years of experience in the crypto market</p>
+                  <h3 className="font-bold mb-2">Expertos</h3>
+                  <p className="text-sm text-gray-600">Años de experiencia en el mercado cripto</p>
                 </CardContent>
               </Card>
 
               <Card className="text-center">
                 <CardContent className="p-6">
                   <CheckCircle className="w-12 h-12 text-orange-600 mx-auto mb-4" />
-                  <h3 className="font-bold mb-2">100% Safe</h3>
-                  <p className="text-sm text-gray-600">Learn without worry</p>
+                  <h3 className="font-bold mb-2">100% Seguro</h3>
+                  <p className="text-sm text-gray-600">Aprendé sin preocupaciones</p>
                 </CardContent>
               </Card>
 
               <Card className="text-center">
                 <CardContent className="p-6">
                   <TrendingUp className="w-12 h-12 text-orange-600 mx-auto mb-4" />
-                  <h3 className="font-bold mb-2">Support via email, telegram and whatsapp</h3>
-                  <p className="text-sm text-gray-600">Ask questions when you need</p>
+                  <h3 className="font-bold mb-2">Soporte vía email, telegram y whatsapp</h3>
+                  <p className="text-sm text-gray-600">Preguntá cuando lo necesites</p>
                 </CardContent>
               </Card>
             </div>
@@ -463,23 +463,24 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-              I usually say there are two types of people in today's world:
+              Suelo decir que hay dos tipos de personas en el mundo de hoy:
             </h2>
             <p className="text-l mb-8">
-              Type 1: Those who see the Bitcoin revolution happening, but don't make the decision and don't create the courage
-              to invest. They're the people who, even faced with all the evidence of appreciation and potential, prefer
-              inertia. They live trapped in routine, lamenting missed opportunities, watching from the sidelines
-              while the financial future unfolds for others. Day after day, financial insecurity persists,
-              dreams stay in the drawer and the feeling of "having missed the boat" sets in, condemning them to a life of
-              frustration, dependence and regret for not having acted when they could.
+              Tipo 1: Los que ven la revolución del Bitcoin sucediendo, pero no toman la decisión y no crean el coraje
+              para invertir. Son las personas que, incluso frente a toda la evidencia de valorización y potencial,
+              prefieren la inercia. Viven atrapados en la rutina, lamentando oportunidades perdidas, mirando desde
+              afuera mientras el futuro financiero se desarrolla para otros. Día tras día, la inseguridad financiera
+              persiste, los sueños se quedan en el cajón y la sensación de "haber perdido el tren" se instala,
+              condenándolos a una vida de frustración, dependencia y arrepentimiento por no haber actuado cuando
+              pudieron.
             </p>
             <p className="text-l mb-8">
-              And Type 2: These are ambitious people, who want more from life and aren't afraid to dare. They see the
-              opportunities that Bitcoin offers and act with intelligence and courage. These are the ones who actively build
-              their future, guarantee their financial freedom and realize dreams that once seemed impossible.
-              While Type 1 clings to the past, Type 2 is building a robust portfolio, traveling more,
-              having more time for what matters and living with the tranquility of those who are in control, ahead of
-              their time and reaping the fruits of their bold and informed decisions.
+              Y Tipo 2: Estas son personas ambiciosas, que quieren más de la vida y no tienen miedo de arriesgarse. Ven
+              las oportunidades que Bitcoin ofrece y actúan con inteligencia y coraje. Son los que construyen
+              activamente su futuro, garantizan su libertad financiera y realizan sueños que antes parecían imposibles.
+              Mientras el Tipo 1 se aferra al pasado, el Tipo 2 está construyendo un portafolio robusto, viajando más,
+              teniendo más tiempo para lo que importa y viviendo con la tranquilidad de quienes están en control,
+              adelante de su tiempo y cosechando los frutos de sus decisiones audaces e informadas.
             </p>
 
             <a
@@ -488,10 +489,10 @@ export default function LandingPage() {
               rel="noopener noreferrer"
               className="inline-block text-center bg-white text-orange-600 hover:bg-gray-100 px-12 py-4 text-xl font-bold rounded-lg shadow-xl mb-6"
             >
-              If You're Type 2 — Click and Start Your Bitcoin Journey!
+              Si Sos Tipo 2 — ¡Hacé Clic y Empezá Tu Viaje en Bitcoin!
             </a>
 
-            <p className="text-orange-100">Take control of your financial future today!</p>
+            <p className="text-orange-100">¡Tomá el control de tu futuro financiero hoy!</p>
           </div>
         </div>
       </section>
@@ -499,10 +500,10 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-8">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-gray-400">© 2022 Bitcoin Blueprint. All rights reserved.</p>
+          <p className="text-gray-400">© 2022 Bitcoin Blueprint. Todos los derechos reservados.</p>
           <p className="text-sm text-gray-500 mt-2">
-            This course is educational. Investments involve risks. Past performance does not guarantee
-            future results.
+            Este curso es educativo. Las inversiones implican riesgos. El rendimiento pasado no garantiza resultados
+            futuros.
           </p>
         </div>
       </footer>

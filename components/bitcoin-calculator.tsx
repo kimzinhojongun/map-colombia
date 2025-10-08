@@ -39,9 +39,11 @@ export function BitcoinCalculator() {
   const chartInstanceRef = useRef<any>(null)
 
   const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat("en-US", {
+    return new Intl.NumberFormat("es-CO", {
       style: "currency",
-      currency: "USD",
+      currency: "COP",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
     }).format(value)
   }
 
@@ -55,11 +57,11 @@ export function BitcoinCalculator() {
 
   const validateInputs = (investmentAmount: number, dateString: string): string | null => {
     if (!investmentAmount || investmentAmount <= 0) {
-      return "Please enter a valid amount to invest (greater than $0)."
+      return "Por favor ingresá un monto válido para invertir (mayor a $0 COP)."
     }
 
     if (!dateString) {
-      return "Please select an investment date."
+      return "Por favor seleccioná una fecha de inversión."
     }
 
     const date = parseISO(dateString)
@@ -67,13 +69,13 @@ export function BitcoinCalculator() {
     const minDate = new Date("2010-07-17")
 
     if (isNaN(date.getTime())) {
-      return "Invalid investment date."
+      return "Fecha de inversión inválida."
     }
     if (date > currentDate) {
-      return "Investment date cannot be in the future."
+      return "La fecha de inversión no puede ser en el futuro."
     }
     if (date < minDate) {
-      return `Historical data available only from ${formatDate(minDate)}.`
+      return `Datos históricos disponibles solo desde ${formatDate(minDate)}.`
     }
 
     return null
@@ -87,15 +89,15 @@ export function BitcoinCalculator() {
 
     try {
       const investmentAmount = Number.parseFloat(amount.replace(/[^\d.,]/g, "").replace(",", "."))
+      const investmentAmountUSD = investmentAmount / 4000
 
       const validationError = validateInputs(investmentAmount, investmentDate)
       if (validationError) {
         throw new Error(validationError)
       }
 
-      // Calls the Server Action (which now uses CryptoCompare behind the scenes)
       const { result: calculationResult, error: serverError } = await calculateBitcoinInvestment(
-        investmentAmount,
+        investmentAmountUSD,
         investmentDate,
       )
 
@@ -104,20 +106,31 @@ export function BitcoinCalculator() {
       }
 
       if (calculationResult) {
-        setResult(calculationResult)
-        setChartData(calculationResult.chartData)
+        const resultInCOP = {
+          ...calculationResult,
+          initialValue: calculationResult.initialValue * 4000,
+          finalValue: calculationResult.finalValue * 4000,
+          profit: calculationResult.profit * 4000,
+          initialPrice: calculationResult.initialPrice * 4000,
+          currentPrice: calculationResult.currentPrice * 4000,
+          chartData: calculationResult.chartData.map((d) => ({
+            ...d,
+            price: d.price * 4000,
+          })),
+        }
+        setResult(resultInCOP)
+        setChartData(resultInCOP.chartData)
       } else {
-        throw new Error("Could not obtain calculation result.")
+        throw new Error("No se pudo obtener el resultado del cálculo.")
       }
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "Unknown error when calculating investment"
+      const errorMessage = err instanceof Error ? err.message : "Error desconocido al calcular la inversión"
       setError(errorMessage)
     } finally {
       setLoading(false)
     }
   }
 
-  // Render chart when data is available
   useEffect(() => {
     if (chartData.length === 2 && chartRef.current && result) {
       if (chartInstanceRef.current) {
@@ -144,7 +157,7 @@ export function BitcoinCalculator() {
               labels: chartData.map((d) => d.date),
               datasets: [
                 {
-                  label: "Investment Value (USD)",
+                  label: "Valor de Inversión (COP)",
                   data: chartData.map((d) => d.price),
                   borderColor: "#f97316",
                   backgroundColor: "rgba(249, 115, 22, 0.1)",
@@ -171,20 +184,20 @@ export function BitcoinCalculator() {
                   borderColor: "#f97316",
                   borderWidth: 1,
                   callbacks: {
-                    label: (context) => `Value: ${formatCurrency(context.parsed.y)}`,
+                    label: (context) => `Valor: ${formatCurrency(context.parsed.y)}`,
                   },
                 },
               },
               scales: {
                 x: {
                   display: true,
-                  title: { display: true, text: "Date", color: "#6b7280" },
+                  title: { display: true, text: "Fecha", color: "#6b7280" },
                   ticks: { color: "#6b7280" },
                   grid: { color: "rgba(107, 114, 128, 0.1)" },
                 },
                 y: {
                   display: true,
-                  title: { display: true, text: "Value (USD)", color: "#6b7280" },
+                  title: { display: true, text: "Valor (COP)", color: "#6b7280" },
                   ticks: { color: "#6b7280", callback: (value) => formatCurrency(Number(value)) },
                   grid: { color: "rgba(107, 114, 128, 0.1)" },
                   min: minPrice - priceRange * 0.1,
@@ -195,7 +208,7 @@ export function BitcoinCalculator() {
             },
           })
         } catch (chartError) {
-          console.warn("Error loading Chart.js:", chartError)
+          console.warn("Error cargando Chart.js:", chartError)
         }
       }
       loadChart()
@@ -225,8 +238,8 @@ export function BitcoinCalculator() {
   return (
     <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-8">
       <h3 className="text-2xl font-bold text-blue-800 mb-6 text-center flex items-center justify-center gap-2">
-        <Calculator className="w-6 h-6" /> If you had invested in Bitcoin the first time you heard about it — when was that? 
-        Run the simulation to see how much you let slip away...
+        <Calculator className="w-6 h-6" /> Si hubieras invertido en Bitcoin la primera vez que escuchaste sobre él —
+        ¿cuándo fue eso? Corré la simulación para ver cuánto dejaste pasar...
       </h3>
 
       <div className="grid md:grid-cols-2 gap-8">
@@ -236,7 +249,7 @@ export function BitcoinCalculator() {
             <div className="space-y-4">
               <div>
                 <label htmlFor="investmentDate" className="block text-sm font-medium text-gray-700 mb-2">
-                  Enter the month/year — on average — when you first heard about it*
+                  Ingresá el mes/año — en promedio — cuando escuchaste por primera vez sobre él*
                 </label>
                 <input
                   id="investmentDate"
@@ -254,7 +267,7 @@ export function BitcoinCalculator() {
 
               <div>
                 <label htmlFor="amount" className="block text-sm font-medium text-gray-700 mb-2">
-                  Hypothetical amount you would have invested (USD)*
+                  Monto hipotético que habrías invertido (COP)*
                 </label>
                 <input
                   id="amount"
@@ -263,7 +276,7 @@ export function BitcoinCalculator() {
                   value={amount}
                   onChange={handleAmountChange}
                   onKeyPress={handleKeyPress}
-                  placeholder="Ex: 1,000.00"
+                  placeholder="Ej: 4.000.000"
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
                   disabled={loading}
                   required
@@ -278,10 +291,10 @@ export function BitcoinCalculator() {
                 {loading ? (
                   <>
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Calculating...
+                    Calculando...
                   </>
                 ) : (
-                  "Simulate Investment"
+                  "Simular Inversión"
                 )}
               </Button>
 
@@ -289,10 +302,10 @@ export function BitcoinCalculator() {
                 <div className="flex items-start gap-2">
                   <Info className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
                   <div className="text-xs text-blue-700">
-                    <p className="font-medium mb-1">How it works:</p>
-                    <p>• We calculate how much Bitcoin you would have bought on the given date.</p>
-                    <p>• We compare it with Bitcoin's current value.</p>
-                    <p>• We show your hypothetical profit or loss.</p>
+                    <p className="font-medium mb-1">Cómo funciona:</p>
+                    <p>• Calculamos cuánto Bitcoin habrías comprado en la fecha indicada.</p>
+                    <p>• Lo comparamos con el valor actual del Bitcoin.</p>
+                    <p>• Mostramos tu ganancia o pérdida hipotética.</p>
                   </div>
                 </div>
               </div>
@@ -315,23 +328,23 @@ export function BitcoinCalculator() {
 
             {result && (
               <div className="space-y-4">
-                <h4 className="font-bold text-lg text-gray-800 mb-4">Simulation Results</h4>
+                <h4 className="font-bold text-lg text-gray-800 mb-4">Resultados de la Simulación</h4>
 
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <div className="bg-gray-50 p-3 rounded-lg">
-                    <div className="text-gray-600 text-xs">Amount Invested</div>
+                    <div className="text-gray-600 text-xs">Monto Invertido</div>
                     <div className="font-bold text-lg">{formatCurrency(result.initialValue)}</div>
                   </div>
                   <div className="bg-gray-50 p-3 rounded-lg">
-                    <div className="text-gray-600 text-xs">BTC Purchased</div>
+                    <div className="text-gray-600 text-xs">BTC Comprado</div>
                     <div className="font-bold text-lg">{formatBTC(result.btcAmount)}</div>
                   </div>
                   <div className="bg-gray-50 p-3 rounded-lg">
-                    <div className="text-gray-600 text-xs">Initial BTC Price</div>
+                    <div className="text-gray-600 text-xs">Precio Inicial BTC</div>
                     <div className="font-bold">{formatCurrency(result.initialPrice)}</div>
                   </div>
                   <div className="bg-gray-50 p-3 rounded-lg">
-                    <div className="text-gray-600 text-xs">Current BTC Price</div>
+                    <div className="text-gray-600 text-xs">Precio Actual BTC</div>
                     <div className="font-bold">{formatCurrency(result.currentPrice)}</div>
                   </div>
                 </div>
@@ -341,7 +354,7 @@ export function BitcoinCalculator() {
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-sm text-gray-600">Final Value</div>
+                      <div className="text-sm text-gray-600">Valor Final</div>
                       <div className="font-bold text-xl">{formatCurrency(result.finalValue)}</div>
                     </div>
                     <div className="text-right">
@@ -364,16 +377,16 @@ export function BitcoinCalculator() {
 
                 <div className="text-xs text-gray-500 mt-4 bg-gray-50 p-3 rounded">
                   <p>
-                    <strong>Period:</strong> {result.periodInDays} days
+                    <strong>Período:</strong> {result.periodInDays} días
                   </p>
                   <p>
-                    <strong>Initial date:</strong> {formatDate(parseISO(investmentDate))}
+                    <strong>Fecha inicial:</strong> {formatDate(parseISO(investmentDate))}
                   </p>
                   <p>
-                    <strong>Current date:</strong> {formatDate(new Date())}
+                    <strong>Fecha actual:</strong> {formatDate(new Date())}
                   </p>
                   <p>
-                    <strong>Data Source:</strong> CryptoCompare API
+                    <strong>Fuente de Datos:</strong> CryptoCompare API
                   </p>
                 </div>
               </div>
@@ -382,8 +395,8 @@ export function BitcoinCalculator() {
             {!result && !error && !loading && (
               <div className="text-center text-gray-500 py-8">
                 <Calculator className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                <p className="text-sm">Fill in the fields and click "Simulate Investment"</p>
-                <p className="text-xs text-gray-400 mt-2">Simulate the return on a Bitcoin investment.</p>
+                <p className="text-sm">Completá los campos y hacé clic en "Simular Inversión"</p>
+                <p className="text-xs text-gray-400 mt-2">Simulá el retorno de una inversión en Bitcoin.</p>
               </div>
             )}
           </CardContent>
@@ -395,17 +408,18 @@ export function BitcoinCalculator() {
         <Card className="mt-8 bg-white shadow-lg">
           <CardContent className="p-6">
             <h4 className="font-bold text-lg text-gray-800 mb-4 flex items-center gap-2">
-              <TrendingUp className="w-5 h-5" /> Linear Investment Projection
+              <TrendingUp className="w-5 h-5" /> Proyección Lineal de Inversión
             </h4>
             <div className="h-64 relative">
               <canvas ref={chartRef} className="w-full h-full"></canvas>
             </div>
             <div className="mt-4 text-sm text-gray-600 text-center bg-gray-50 p-3 rounded">
               <p>
-                This chart shows a simple linear projection between the value on the investment date and the current value.
+                Este gráfico muestra una proyección lineal simple entre el valor en la fecha de inversión y el valor
+                actual.
               </p>
               <p>
-                <strong>Period:</strong> {result.periodInDays} days • <strong>Data Source:</strong> CryptoCompare
+                <strong>Período:</strong> {result.periodInDays} días • <strong>Fuente de Datos:</strong> CryptoCompare
               </p>
             </div>
           </CardContent>
@@ -415,7 +429,7 @@ export function BitcoinCalculator() {
       {/* Legal Notice */}
       <div className="mt-8 text-xs text-gray-500 text-center bg-white p-4 rounded-lg border">
         <p>
-          <strong>⚠️ Legal Notice:</strong> This is a simulation for educational purposes, based on historical data from
+          <strong>⚠️ Aviso Legal:</strong> Esta es una simulación con fines educativos, basada en datos históricos de
           CryptoCompare.
         </p>
       </div>

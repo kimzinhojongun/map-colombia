@@ -7,9 +7,9 @@ import Script from "next/script"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Mapa do Bitcoin - Aprenda a Investir em Bitcoin com Segurança",
+  title: "Mapa de Bitcoin - Aprendé a Invertir en Bitcoin con Seguridad",
   description:
-    "Curso completo para iniciantes investirem em Bitcoin. 3 módulos práticos por apenas R$47. Mais de 5.000 alunos já transformaram medo em confiança.",
+    "Curso completo para principiantes que quieren invertir en Bitcoin. 3 módulos prácticos por solo $56.000 COP. Más de 1.311 estudiantes ya transformaron el miedo en confianza.",
   generator: "v0.dev",
 }
 
@@ -19,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR">
+    <html lang="es-CO">
       <head>
         <Script id="google-tag-manager" strategy="beforeInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P7G42QWJ');`}

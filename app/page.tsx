@@ -484,7 +484,7 @@ export default function LandingPage() {
             </p>
 
             <a
-              href="https://pay.kiwify.com.br/tx5lvzp"
+              href="https://pay.hotmart.com/P101928600S?off=v8y7l2o9&checkoutMode=10"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block text-center bg-white text-orange-600 hover:bg-gray-100 px-12 py-4 text-xl font-bold rounded-lg shadow-xl mb-6"

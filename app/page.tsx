@@ -391,14 +391,14 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <a
-                href="https://pay.hotmart.com/P101928600S?off=v8y7l2o9&checkoutMode=10"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full text-center bg-orange-600 hover:bg-orange-700 text-white py-4 text-xl font-bold rounded-lg shadow-xl mb-4"
-              >
-                👉 ¡Quiero Empezar a Invertir en Bitcoin por $36.800 COP!
-              </a>
+           <a
+    href="https://pay.hotmart.com/P101928600S?off=v8y7l2o9&checkoutMode=10"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="block w-full text-center bg-orange-600 hover:bg-orange-700 text-white py-4 text-xl font-bold rounded-lg shadow-xl mb-4"
+>
+    👉 ¡Quiero Empezar a Invertir en Bitcoin por $36.800 COP!
+</a>
 
               <div className="text-sm text-gray-500">🔒 Pago 100% seguro • Garantía de 90 días • Acceso inmediato</div>
             </div>
